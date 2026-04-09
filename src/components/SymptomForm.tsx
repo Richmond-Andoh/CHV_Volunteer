@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Activity, AlertTriangle, CheckCircle2, Loader2, Send } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle2, Loader2, Send, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { diagnoseSymptoms } from '../services/geminiService';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
@@ -57,40 +57,40 @@ export default function SymptomForm() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto p-4">
+    <div className="max-w-3xl mx-auto">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden"
+        className="glass-card rounded-[2.5rem] overflow-hidden"
       >
-        <div className="bg-blue-600 p-6 text-white">
-          <h2 className="text-2xl font-bold flex items-center gap-2">
-            <Activity className="w-6 h-6" />
+        <div className="bg-gradient-to-br from-ai-primary/20 to-ai-secondary/20 p-8 border-b border-white/10">
+          <h2 className="text-3xl font-black flex items-center gap-3 ai-gradient-text">
+            <Activity className="w-8 h-8 text-ai-primary" />
             Symptom Diagnosis
           </h2>
-          <p className="text-blue-100 mt-1">Input patient details for AI-assisted screening.</p>
+          <p className="text-slate-400 mt-2 font-medium">Input patient details for AI-assisted screening.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <form onSubmit={handleSubmit} className="p-8 space-y-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Patient Age</label>
+              <label className="block text-sm font-bold text-slate-300 mb-3 uppercase tracking-wider">Patient Age</label>
               <input
                 type="number"
                 value={age}
                 onChange={(e) => setAge(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                className="w-full px-5 py-4 rounded-2xl glass-input text-white placeholder:text-slate-600"
                 placeholder="e.g. 5"
                 required
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Location / District</label>
+              <label className="block text-sm font-bold text-slate-300 mb-3 uppercase tracking-wider">Location / District</label>
               <input
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
+                className="w-full px-5 py-4 rounded-2xl glass-input text-white placeholder:text-slate-600"
                 placeholder="e.g. Accra Central"
                 required
               />
@@ -98,11 +98,11 @@ export default function SymptomForm() {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Symptoms</label>
+            <label className="block text-sm font-bold text-slate-300 mb-3 uppercase tracking-wider">Symptoms</label>
             <textarea
               value={symptoms}
               onChange={(e) => setSymptoms(e.target.value)}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all min-h-[120px]"
+              className="w-full px-5 py-4 rounded-2xl glass-input text-white placeholder:text-slate-600 min-h-[150px] resize-none"
               placeholder="Describe symptoms (e.g. fever, cough, vomiting...)"
               required
             />
@@ -111,17 +111,17 @@ export default function SymptomForm() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-200"
+            className="ai-button w-full text-lg py-5"
           >
             {loading ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin" />
+                <Loader2 className="w-6 h-6 animate-spin mr-2" />
                 Analyzing Symptoms...
               </>
             ) : (
               <>
-                <Send className="w-5 h-5" />
-                Get Diagnosis
+                <Send className="w-6 h-6 mr-2" />
+                Get AI Diagnosis
               </>
             )}
           </button>
@@ -133,29 +133,32 @@ export default function SymptomForm() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="border-t border-gray-100 bg-gray-50 p-6"
+              className="border-t border-white/10 bg-white/5 p-8"
             >
-              <div className={`p-4 rounded-xl border mb-4 flex items-start gap-3 ${getUrgencyColor(result.urgency)}`}>
-                <AlertTriangle className="w-6 h-6 shrink-0" />
+              <div className={`p-6 rounded-3xl border mb-6 flex items-start gap-4 ${getUrgencyColor(result.urgency)}`}>
+                <div className="p-3 bg-white/10 rounded-2xl">
+                  <AlertTriangle className="w-8 h-8 shrink-0" />
+                </div>
                 <div>
-                  <h3 className="font-bold text-lg">Likely Disease: {result.disease}</h3>
-                  <p className="font-medium">Urgency: {result.urgency}</p>
+                  <h3 className="font-black text-2xl mb-1">Likely Disease: {result.disease}</h3>
+                  <p className="font-bold opacity-80 uppercase tracking-widest text-sm">Urgency: {result.urgency}</p>
                 </div>
               </div>
 
-              <div className="bg-white p-4 rounded-xl border border-gray-200">
-                <h4 className="font-bold text-gray-900 mb-2 flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-green-500" />
-                  Recommendations
+              <div className="glass-card p-6 rounded-3xl border-white/5">
+                <h4 className="font-black text-slate-100 mb-3 flex items-center gap-2 text-lg">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-400" />
+                  AI Recommendations
                 </h4>
-                <p className="text-gray-600 leading-relaxed">{result.recommendation}</p>
+                <p className="text-slate-400 leading-relaxed font-medium">{result.recommendation}</p>
               </div>
 
               <button
                 onClick={() => setResult(null)}
-                className="mt-6 text-blue-600 font-semibold hover:underline"
+                className="mt-8 text-ai-primary font-bold hover:text-ai-accent transition-colors flex items-center gap-2"
               >
                 Start New Diagnosis
+                <ChevronRight className="w-4 h-4" />
               </button>
             </motion.div>
           )}

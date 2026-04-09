@@ -37,34 +37,34 @@ export default function AlertsDashboard() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-4">
-      <div className="flex items-center justify-between mb-8">
+    <div className="max-w-5xl mx-auto">
+      <div className="flex flex-col md:flex-row md:items-center justify-between mb-12 gap-6">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900 flex items-center gap-2">
-            <Bell className="w-8 h-8 text-red-600" />
+          <h2 className="text-4xl font-black flex items-center gap-3 ai-gradient-text tracking-tight">
+            <Bell className="w-10 h-10 text-ai-primary" />
             Outbreak Alerts
           </h2>
-          <p className="text-gray-500 mt-1">Real-time monitoring of health trends across districts.</p>
+          <p className="text-slate-400 mt-2 font-medium text-lg">Real-time monitoring of health trends across districts.</p>
         </div>
-        <div className="bg-red-100 text-red-700 px-4 py-2 rounded-full font-bold text-sm flex items-center gap-2">
-          <div className="w-2 h-2 bg-red-600 rounded-full animate-pulse" />
-          Live Monitoring
+        <div className="bg-red-500/10 text-red-400 px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-3 border border-red-500/20 shadow-lg shadow-red-500/5">
+          <div className="w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.8)]" />
+          LIVE MONITORING
         </div>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
         <AnimatePresence mode="popLayout">
           {alerts.length === 0 ? (
             <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="bg-white rounded-2xl p-12 text-center border border-gray-100 shadow-sm"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="glass-card rounded-[2.5rem] p-16 text-center"
             >
-              <div className="w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <AlertCircle className="w-8 h-8 text-gray-300" />
+              <div className="w-20 h-20 bg-white/5 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                <AlertCircle className="w-10 h-10 text-slate-600" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900">No Active Alerts</h3>
-              <p className="text-gray-500 mt-2">Everything looks clear in your monitored regions.</p>
+              <h3 className="text-2xl font-black text-slate-100">No Active Alerts</h3>
+              <p className="text-slate-500 mt-3 font-medium text-lg">Everything looks clear in your monitored regions.</p>
             </motion.div>
           ) : (
             alerts.map((alert, index) => (
@@ -73,31 +73,31 @@ export default function AlertsDashboard() {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl p-6 border-l-8 border-l-red-600 shadow-lg border-y border-r border-gray-100 hover:shadow-xl transition-shadow"
+                className="glass-card rounded-[2rem] p-8 border-l-[12px] border-l-red-500 hover:bg-white/10 transition-all duration-300 group"
               >
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="bg-red-500/20 text-red-400 text-xs font-black px-3 py-1.5 rounded-lg uppercase tracking-widest border border-red-500/20">
                         Outbreak Warning
                       </span>
-                      <span className="text-gray-400 text-sm flex items-center gap-1">
+                      <span className="text-slate-500 text-sm font-bold flex items-center gap-2">
                         <Calendar className="w-4 h-4" />
                         {alert.timestamp?.toDate().toLocaleDateString()}
                       </span>
                     </div>
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">{alert.message}</h3>
-                    <div className="flex items-center gap-4 text-gray-600">
-                      <span className="flex items-center gap-1 font-medium">
-                        <MapPin className="w-4 h-4 text-red-500" />
+                    <h3 className="text-2xl font-black text-slate-100 mb-4 group-hover:text-white transition-colors">{alert.message}</h3>
+                    <div className="flex flex-wrap items-center gap-6 text-slate-400">
+                      <span className="flex items-center gap-2 font-bold text-slate-300">
+                        <MapPin className="w-5 h-5 text-red-500" />
                         {alert.location}
                       </span>
-                      <span className="bg-gray-100 px-3 py-1 rounded-full text-sm font-bold">
+                      <span className="bg-white/5 px-4 py-1.5 rounded-xl text-sm font-black text-slate-300 border border-white/5">
                         {alert.caseCount} Cases Detected
                       </span>
                     </div>
                   </div>
-                  <button className="bg-gray-900 text-white px-6 py-2 rounded-xl font-bold hover:bg-gray-800 transition-colors shrink-0">
+                  <button className="ai-button !py-3 !px-8 text-sm whitespace-nowrap">
                     View Details
                   </button>
                 </div>
@@ -107,20 +107,23 @@ export default function AlertsDashboard() {
         </AnimatePresence>
       </div>
 
-      <div className="mt-12 bg-blue-50 rounded-2xl p-8 border border-blue-100">
-        <h3 className="text-xl font-bold text-blue-900 mb-4">How it works</h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="space-y-2">
-            <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">1</div>
-            <p className="text-blue-800 font-medium">CHVs record symptoms in the field.</p>
+      <div className="mt-16 glass-card rounded-[2.5rem] p-10 border-ai-primary/10">
+        <h3 className="text-2xl font-black text-ai-primary mb-8 tracking-tight">Intelligent Outbreak Logic</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="space-y-4">
+            <div className="w-12 h-12 bg-ai-primary/20 text-ai-primary rounded-2xl flex items-center justify-center font-black text-xl border border-ai-primary/20">1</div>
+            <h4 className="font-bold text-slate-100">Field Recording</h4>
+            <p className="text-slate-500 font-medium leading-relaxed">CHVs record symptoms in real-time across the region.</p>
           </div>
-          <div className="space-y-2">
-            <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">2</div>
-            <p className="text-blue-800 font-medium">AI identifies patterns and locations.</p>
+          <div className="space-y-4">
+            <div className="w-12 h-12 bg-ai-secondary/20 text-ai-secondary rounded-2xl flex items-center justify-center font-black text-xl border border-ai-secondary/20">2</div>
+            <h4 className="font-bold text-slate-100">Pattern Recognition</h4>
+            <p className="text-slate-500 font-medium leading-relaxed">AI identifies clusters of similar diagnoses in specific locations.</p>
           </div>
-          <div className="space-y-2">
-            <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold">3</div>
-            <p className="text-blue-800 font-medium">Alerts trigger when 5+ cases appear in 7 days.</p>
+          <div className="space-y-4">
+            <div className="w-12 h-12 bg-ai-accent/20 text-ai-accent rounded-2xl flex items-center justify-center font-black text-xl border border-ai-accent/20">3</div>
+            <h4 className="font-bold text-slate-100">Automated Alerts</h4>
+            <p className="text-slate-500 font-medium leading-relaxed">Alerts trigger instantly when 5+ cases appear within 7 days.</p>
           </div>
         </div>
       </div>

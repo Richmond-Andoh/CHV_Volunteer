@@ -62,7 +62,6 @@ export default function App() {
         await addDoc(casesRef, c);
       }
 
-      // Trigger alert manually for demo
       await addDoc(collection(db, 'alerts'), {
         disease: 'Malaria',
         location: 'Accra',
@@ -81,12 +80,14 @@ export default function App() {
 
   if (!isAuthReady) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-slate-950">
         <motion.div 
-          animate={{ rotate: 360 }}
-          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+          animate={{ rotate: 360, scale: [1, 1.2, 1] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          className="relative"
         >
-          <HeartPulse className="w-12 h-12 text-blue-600" />
+          <div className="absolute inset-0 blur-2xl bg-ai-primary/30 rounded-full" />
+          <HeartPulse className="w-16 h-16 text-ai-primary relative z-10" />
         </motion.div>
       </div>
     );
@@ -94,27 +95,32 @@ export default function App() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6">
+      <div className="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
+        {/* Background Glows */}
+        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-ai-primary/20 blur-[120px] rounded-full" />
+        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-ai-secondary/20 blur-[120px] rounded-full" />
+        
         <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full text-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="max-w-md w-full text-center z-10"
         >
-          <div className="w-24 h-24 bg-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-blue-200">
-            <HeartPulse className="w-12 h-12 text-white" />
+          <div className="w-24 h-24 bg-gradient-to-br from-ai-primary to-ai-secondary rounded-[2rem] flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-ai-primary/40 relative">
+            <div className="absolute inset-0 bg-white/20 rounded-[2rem] blur-sm" />
+            <HeartPulse className="w-12 h-12 text-white relative z-10" />
           </div>
-          <h1 className="text-4xl font-black text-gray-900 mb-4 tracking-tight">CHV-AI</h1>
-          <p className="text-xl text-gray-600 mb-12">Rural Smart Health Assistant for Community Volunteers.</p>
+          <h1 className="text-5xl font-black mb-4 tracking-tight ai-gradient-text">CHV-AI</h1>
+          <p className="text-xl text-slate-400 mb-12 font-medium">Rural Smart Health Assistant for Community Volunteers.</p>
           
           <button
             onClick={signIn}
-            className="w-full bg-gray-900 text-white font-bold py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-gray-800 transition-all shadow-xl"
+            className="ai-button w-full text-lg"
           >
-            <UserIcon className="w-6 h-6" />
+            <UserIcon className="w-6 h-6 mr-2" />
             Sign in with Google
           </button>
           
-          <p className="mt-8 text-sm text-gray-400">
+          <p className="mt-8 text-sm text-slate-500 font-medium">
             Secure access for authorized health workers only.
           </p>
         </motion.div>
@@ -123,105 +129,108 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-24 md:pb-0 md:pl-20">
+    <div className="min-h-screen pb-24 md:pb-0 md:pl-24">
       {/* Sidebar / Desktop Nav */}
-      <nav className="hidden md:flex fixed left-0 top-0 bottom-0 w-20 bg-white border-r border-gray-200 flex-col items-center py-8 gap-8 z-50">
-        <div className="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center text-white mb-4">
+      <nav className="hidden md:flex fixed left-0 top-0 bottom-0 w-24 bg-slate-900/50 backdrop-blur-2xl border-r border-white/10 flex-col items-center py-10 gap-10 z-50">
+        <div className="w-14 h-14 bg-gradient-to-br from-ai-primary to-ai-secondary rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-ai-primary/20">
           <HeartPulse className="w-8 h-8" />
         </div>
         
         <NavIcon 
-          icon={<Stethoscope />} 
+          icon={<Stethoscope className="w-7 h-7" />} 
           active={activeTab === 'diagnose'} 
           onClick={() => setActiveTab('diagnose')} 
           label="Diagnose"
         />
         <NavIcon 
-          icon={<Camera />} 
+          icon={<Camera className="w-7 h-7" />} 
           active={activeTab === 'scan'} 
           onClick={() => setActiveTab('scan')} 
           label="Scan"
         />
         <NavIcon 
-          icon={<LayoutDashboard />} 
+          icon={<LayoutDashboard className="w-7 h-7" />} 
           active={activeTab === 'alerts'} 
           onClick={() => setActiveTab('alerts')} 
           label="Alerts"
         />
         
-        <div className="mt-auto flex flex-col gap-4">
+        <div className="mt-auto flex flex-col gap-6">
           <button 
             onClick={seedDemoData}
             disabled={seeding}
-            className="p-3 rounded-xl text-gray-400 hover:text-blue-600 hover:bg-blue-50 transition-all"
+            className="p-4 rounded-2xl text-slate-500 hover:text-ai-primary hover:bg-white/5 transition-all"
             title="Seed Demo Data"
           >
-            <Database className={`w-6 h-6 ${seeding ? 'animate-pulse' : ''}`} />
+            <Database className={`w-7 h-7 ${seeding ? 'animate-pulse' : ''}`} />
           </button>
           <button 
             onClick={signOut}
-            className="p-3 rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all"
+            className="p-4 rounded-2xl text-slate-500 hover:text-red-400 hover:bg-red-400/10 transition-all"
           >
-            <LogOut className="w-6 h-6" />
+            <LogOut className="w-7 h-7" />
           </button>
         </div>
       </nav>
 
       {/* Mobile Bottom Nav */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around items-center h-20 px-4 z-50">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-slate-900/80 backdrop-blur-2xl border-t border-white/10 flex justify-around items-center h-20 px-4 z-50">
         <MobileNavItem 
-          icon={<Stethoscope />} 
+          icon={<Stethoscope className="w-6 h-6" />} 
           active={activeTab === 'diagnose'} 
           onClick={() => setActiveTab('diagnose')} 
         />
         <MobileNavItem 
-          icon={<Camera />} 
+          icon={<Camera className="w-6 h-6" />} 
           active={activeTab === 'scan'} 
           onClick={() => setActiveTab('scan')} 
         />
         <MobileNavItem 
-          icon={<LayoutDashboard />} 
+          icon={<LayoutDashboard className="w-6 h-6" />} 
           active={activeTab === 'alerts'} 
           onClick={() => setActiveTab('alerts')} 
         />
-        <button onClick={signOut} className="p-3 text-gray-400">
+        <button onClick={signOut} className="p-3 text-slate-500">
           <LogOut className="w-6 h-6" />
         </button>
       </nav>
 
       {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between sticky top-0 z-40">
-        <div className="flex items-center gap-3">
-          <div className="md:hidden w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white">
+      <header className="bg-slate-950/50 backdrop-blur-md border-b border-white/10 px-8 py-6 flex items-center justify-between sticky top-0 z-40">
+        <div className="flex items-center gap-4">
+          <div className="md:hidden w-10 h-10 bg-ai-primary rounded-xl flex items-center justify-center text-white">
             <HeartPulse className="w-6 h-6" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold ai-gradient-text tracking-tight">
             {activeTab === 'diagnose' ? 'Symptom Diagnosis' : 
              activeTab === 'scan' ? 'Malnutrition Scan' : 'Alerts Dashboard'}
           </h1>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <div className="text-right hidden sm:block">
-            <p className="text-sm font-bold text-gray-900">{user.displayName}</p>
-            <p className="text-xs text-gray-500">CHV Volunteer</p>
+            <p className="text-sm font-bold text-slate-100">{user.displayName}</p>
+            <p className="text-xs text-slate-500 font-medium">CHV Volunteer</p>
           </div>
-          <img 
-            src={user.photoURL || `https://ui-avatars.com/api/?name=${user.displayName}`} 
-            alt="Profile" 
-            className="w-10 h-10 rounded-full border-2 border-white shadow-sm"
-          />
+          <div className="relative">
+            <div className="absolute inset-0 bg-ai-primary/20 blur-md rounded-full" />
+            <img 
+              src={user.photoURL || `https://ui-avatars.com/api/?name=${user.displayName}`} 
+              alt="Profile" 
+              className="w-12 h-12 rounded-full border-2 border-white/10 relative z-10"
+            />
+          </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="p-4 md:p-8">
+      <main className="p-6 md:p-12 max-w-7xl mx-auto">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -10 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             {activeTab === 'diagnose' && <SymptomForm />}
             {activeTab === 'scan' && <ImageUpload />}
@@ -237,14 +246,22 @@ function NavIcon({ icon, active, onClick, label }: { icon: React.ReactNode, acti
   return (
     <button 
       onClick={onClick}
-      className={`relative group p-3 rounded-xl transition-all ${
-        active ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'text-gray-400 hover:bg-gray-50 hover:text-gray-600'
+      className={`relative group p-4 rounded-2xl transition-all duration-300 ${
+        active 
+          ? 'bg-ai-primary text-white shadow-xl shadow-ai-primary/30 scale-110' 
+          : 'text-slate-500 hover:bg-white/5 hover:text-slate-300'
       }`}
     >
       {icon}
-      <span className="absolute left-full ml-4 px-2 py-1 bg-gray-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+      <span className="absolute left-full ml-6 px-3 py-1.5 bg-slate-900 text-white text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-white/10 shadow-xl">
         {label}
       </span>
+      {active && (
+        <motion.div 
+          layoutId="nav-glow"
+          className="absolute inset-0 bg-ai-primary/20 blur-xl rounded-2xl -z-10"
+        />
+      )}
     </button>
   );
 }
@@ -253,14 +270,19 @@ function MobileNavItem({ icon, active, onClick }: { icon: React.ReactNode, activ
   return (
     <button 
       onClick={onClick}
-      className={`p-3 rounded-xl transition-all ${
-        active ? 'text-blue-600' : 'text-gray-400'
+      className={`p-4 rounded-2xl transition-all relative ${
+        active ? 'text-ai-primary' : 'text-slate-500'
       }`}
     >
-      <div className={active ? 'scale-110' : ''}>
+      <div className={`transition-transform duration-300 ${active ? 'scale-125' : ''}`}>
         {icon}
       </div>
-      {active && <div className="w-1 h-1 bg-blue-600 rounded-full mx-auto mt-1" />}
+      {active && (
+        <motion.div 
+          layoutId="mobile-nav-dot"
+          className="w-1.5 h-1.5 bg-ai-primary rounded-full mx-auto mt-2 shadow-[0_0_8px_rgba(59,130,246,0.8)]" 
+        />
+      )}
     </button>
   );
 }
