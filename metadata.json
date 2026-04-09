@@ -1,0 +1,7 @@
+{
+  "name": "CHV-AI: Rural Smart Health Assistant",
+  "description": "An AI-powered health assistant for Community Health Volunteers in rural areas, featuring symptom diagnosis, malnutrition detection, and real-time outbreak alerts.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

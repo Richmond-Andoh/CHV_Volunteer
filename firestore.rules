@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: cases
+    // Fields:
+    //   - age: number (required)
+    //   - symptoms: string (optional)
+    //   - diagnosis: string (required)
+    //   - urgency: string (required, enum: LOW, MEDIUM, CRITICAL)
+    //   - recommendation: string (optional)
+    //   - location: string (required)
+    //   - timestamp: timestamp (required)
+    //   - type: string (required, enum: SYMPTOM, MALNUTRITION)
+    //   - malnutritionRisk: string (optional, enum: LOW, MEDIUM, HIGH)
+    //   - confidence: number (optional)
+    //
+    // Collection: alerts
+    // Fields:
+    //   - disease: string (required)
+    //   - location: string (required)
+    //   - message: string (required)
+    //   - timestamp: timestamp (required)
+    //   - caseCount: number (optional)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidCase(data) {
+      return data.age is number &&
+             data.diagnosis is string && data.diagnosis.size() > 0 &&
+             data.urgency in ['LOW', 'MEDIUM', 'CRITICAL'] &&
+             data.location is string && data.location.size() > 0 &&
+             data.timestamp is timestamp &&
+             data.type in ['SYMPTOM', 'MALNUTRITION'];
+    }
+
+    function isValidAlert(data) {
+      return data.disease is string && data.disease.size() > 0 &&
+             data.location is string && data.location.size() > 0 &&
+             data.message is string && data.message.size() > 0 &&
+             data.timestamp is timestamp;
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /cases/{caseId} {
+      // CHVs can read and create cases. No updates or deletes for audit trail.
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidCase(request.resource.data);
+    }
+
+    match /alerts/{alertId} {
+      // Everyone authenticated can see alerts. Only system (or admin) should create.
+      // For this demo, we'll allow authenticated users to create alerts if logic triggers.
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && isValidAlert(request.resource.data);
+    }
+    
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

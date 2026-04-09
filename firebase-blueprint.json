@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Case": {
+      "title": "Health Case",
+      "description": "A diagnosis record created by a CHV",
+      "type": "object",
+      "properties": {
+        "age": { "type": "number", "description": "Age of the patient" },
+        "symptoms": { "type": "string", "description": "Comma-separated symptoms" },
+        "diagnosis": { "type": "string", "description": "AI-detected likely disease" },
+        "urgency": { "type": "string", "enum": ["LOW", "MEDIUM", "CRITICAL"], "description": "Urgency level" },
+        "recommendation": { "type": "string", "description": "AI recommendation" },
+        "location": { "type": "string", "description": "District or community name" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Time of diagnosis" },
+        "type": { "type": "string", "enum": ["SYMPTOM", "MALNUTRITION"], "description": "Type of diagnosis" },
+        "malnutritionRisk": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"], "description": "Risk level for malnutrition" },
+        "confidence": { "type": "number", "description": "AI confidence percentage" }
+      },
+      "required": ["age", "diagnosis", "urgency", "location", "timestamp", "type"]
+    },
+    "Alert": {
+      "title": "Outbreak Alert",
+      "description": "An alert triggered by multiple cases in a location",
+      "type": "object",
+      "properties": {
+        "disease": { "type": "string", "description": "The disease causing the alert" },
+        "location": { "type": "string", "description": "The location of the outbreak" },
+        "message": { "type": "string", "description": "Alert message" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Time of alert" },
+        "caseCount": { "type": "number", "description": "Number of cases detected" }
+      },
+      "required": ["disease", "location", "message", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/cases/{caseId}": {
+      "schema": "Case",
+      "description": "Collection of diagnosis cases"
+    },
+    "/alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "Collection of outbreak alerts"
+    }
+  }
+}
